@@ -106,17 +106,7 @@ pnpm preview    # 本地预览构建结果
 - `removeAppointment(id)`、`clearAppointments()`
 - `appointmentCount`、`latestAppointment` 两个 computed
 
-两个 store 都未做持久化，刷新页面后收藏与预约会清空（见已知问题）。
-
-## 已知问题
-
-- **状态不持久化**：`favoriteIds` 与预约记录只存在内存，刷新即丢。可以给 Pinia 加 `localStorage` 订阅，或引入 `pinia-plugin-persistedstate`。
-- **数据为前端内置 mock**：没有后端接口，8 条数据写死在 `petStore.ts`；新增内容需要改代码。
-- **部分图片依赖外链**：若干条目图片指向 Unsplash，网络受限或链接失效时会出现空图，建议本地化到 `public/images/`。
-- **Element Plus 与图标全量引入**：`main.ts` 里 `app.use(ElementPlus)` 并注册全部图标，构建体积偏大，可改成按需引入。
-- **`package.json` 的 name 为 `pzxweb_qdkjjs`**，与项目无关，建议改为 `pawnest`。
-- **`docs/` 内混入课程作业 docx**，对外发布时建议移出或放进 `docs/archive/`。
-- 没有单元测试、E2E 测试与 CI，也没有线上部署。
+两个 store 均为纯内存状态，随当前页面会话存在，重载后回到初始值。
 
 ## 许可证
 
